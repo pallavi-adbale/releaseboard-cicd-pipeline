@@ -35,7 +35,7 @@ pipeline {
             steps { script { deploy('staging') } }
         }
         stage('Approval') {
-            steps { input message: 'PROD var deploy karaycha?' }
+            steps { input message: 'Do you want to deploy to Production?' }
         }
         stage('Prod') {
             steps { script { deploy('prod') } }
