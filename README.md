@@ -1,6 +1,3 @@
-Here is a clean, tightened version using **only** your exact project details, commands, and notes—without adding anything extra or repeating sections:
-
-````markdown
 # Releaseboard — CI/CD Pipeline with Jenkins, Docker, Trivy & Kubernetes
 
 A DevOps CI/CD pipeline that automates Node.js testing, Docker image builds, Trivy vulnerability scanning, Docker Hub publishing, and multi-environment Kubernetes deployments (`dev`, `staging`, `prod`) with manual Production approval and rollback.
@@ -19,21 +16,16 @@ A DevOps CI/CD pipeline that automates Node.js testing, Docker image builds, Tri
 flowchart TD
     DEV["Developer"] --> GH["GitHub Repository"]
     GH --> J["Jenkins CI/CD Pipeline"]
-
     J --> T["Install Dependencies & Run Tests"]
     T --> B["Build Docker Image"]
     B --> S["Trivy Security Scan"]
-
-    S -->|Scan Passed| DH["Docker Hub"]
-    S -->|HIGH / CRITICAL Findings| FAIL["Pipeline Failure"]
-
+    S -->|"Scan Passed"| DH["Docker Hub"]
+    S -->|"HIGH or CRITICAL"| FAIL["Pipeline Failure"]
     DH --> D["Kubernetes Dev"]
     D --> ST["Kubernetes Staging"]
     ST --> A{"Manual Production Approval"}
-
-    A -->|Approved| P["Kubernetes Production"]
-    A -->|Rejected| STOP["Deployment Stopped"]
-
+    A -->|"Approved"| P["Kubernetes Production"]
+    A -->|"Rejected"| STOP["Deployment Stopped"]
     P --> APP["Releaseboard Application"]
 ```
 
@@ -228,4 +220,3 @@ Aspiring DevOps Engineer | Cloud | Linux | CI/CD | Containerization
 
 - GitHub: https://github.com/pallavi-adbale
 - LinkedIn: https://www.linkedin.com/in/pallavi-adbale-6b0930325/
-````
